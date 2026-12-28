@@ -3,20 +3,19 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crystal Rose | For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crystal Rose | A Gift For You</title>
 
 <style>
 *{box-sizing:border-box}
 body{
  margin:0;
- background:radial-gradient(ellipse at 50% 40%,#29251d,#090a0b 75%);
- color:#f8e9c5;
- font-family:Tahoma,sans-serif;
  overflow:hidden;
+ background:radial-gradient(ellipse at center,#30291f,#100f0d 65%,#030303);
+ color:#f5e5c2;
+ font-family:Tahoma,sans-serif;
 }
 #app{
- width:100%;
  height:100dvh;
  display:flex;
  flex-direction:column;
@@ -24,191 +23,193 @@ body{
 }
 header{
  text-align:center;
- padding-top:35px;
- z-index:2;
+ padding-top:30px;
 }
 h1{
  font-family:Georgia,serif;
  font-size:29px;
  letter-spacing:5px;
  font-weight:400;
+ color:#f3dfad;
+ text-shadow:0 0 25px #d9b56b;
  margin:0;
- color:#f4dfae;
- text-shadow:0 0 25px #d5ae63;
 }
 header p{
- font-size:11px;
- letter-spacing:3px;
- color:#c6ad7c;
+ font-size:10px;
+ letter-spacing:4px;
+ color:#c7ad7c;
 }
 #rose{
  flex:1;
- width:100%;
  min-height:0;
+ width:100%;
  touch-action:none;
 }
-.controls{
- text-align:center;
- padding:8px 15px 32px;
- z-index:2;
+#rose canvas{
+ display:block;
+ width:100%;
+ height:100%;
 }
-.controls p{
+#status{
+ position:absolute;
+ top:48%;
+ width:100%;
+ text-align:center;
+ font-size:13px;
+}
+footer{
+ text-align:center;
+ padding:8px 15px 28px;
+}
+footer p{
  font-size:12px;
- color:#c8b991;
- line-height:2;
+ color:#c9b994;
 }
 button{
- background:linear-gradient(120deg,#f1d89c,#a67d36);
- color:#21190d;
- border:1px solid #f9e3ad;
- padding:12px 30px;
- border-radius:30px;
- font-size:13px;
+ border:1px solid #f4dfad;
+ border-radius:35px;
+ padding:14px 35px;
+ background:linear-gradient(120deg,#f7e6b7,#b48a43);
+ color:#30220f;
+ font-size:14px;
  font-weight:bold;
 }
 #message{
  display:none;
- margin-top:12px;
- font-size:13px;
+ margin:14px auto 0;
+ max-width:310px;
  line-height:2.2;
- color:#f8e9c5;
+ font-size:13px;
 }
 </style>
+
+<script type="importmap">
+{
+ "imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+ }
+}
+</script>
 </head>
 
 <body>
 <div id="app">
+
 <header>
 <h1>CRYSTAL ROSE</h1>
 <p>A FLOWER MADE OF LIGHT</p>
 </header>
 
-<div id="rose"></div>
+<div id="rose">
+<div id="status">در حال ساخت رز کریستالی... ✨</div>
+</div>
 
-<div class="controls">
-<p>با انگشت گل را بگیر و به هر جهتی بچرخان ✨</p>
+<footer>
+<p>با انگشت گل را بگیر و به تمام جهات بچرخان ✨</p>
 <button onclick="showMessage()">یک پیام برای تو 🤍</button>
 <div id="message">
-بعضی هدیه‌ها فقط یک گل نیستند؛
-یادگاری از یک احساس قشنگ‌اند.
+بعضی زیبایی‌ها فقط برای دیده شدن نیستند،
+برای به یاد ماندن‌اند.
 <br>
-این رز برای توست. 🌹
+این رز، یادگاری کوچکی از یک احساس بزرگ برای توست. 🤍
 </div>
-</div>
+</footer>
+
 </div>
 
 <script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
-import { OrbitControls } from
+import * as THREE from 'three';
+import {OrbitControls} from
 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
 
 const container=document.getElementById('rose');
+const status=document.getElementById('status');
+
+try{
 
 const scene=new THREE.Scene();
 
 const camera=new THREE.PerspectiveCamera(
- 38,
- container.clientWidth/container.clientHeight,
- .1,100
+ 36,container.clientWidth/container.clientHeight,.1,100
 );
-
-camera.position.set(0,3.7,9);
+camera.position.set(0,1.1,8.5);
 
 const renderer=new THREE.WebGLRenderer({
- antialias:true,
- alpha:true
+ antialias:true,alpha:true
 });
-
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.setSize(container.clientWidth,container.clientHeight);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.2;
+renderer.toneMappingExposure=1.35;
 container.appendChild(renderer.domElement);
 
-// حرکت آزاد با لمس و موس
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;
 controls.dampingFactor=.055;
 controls.enablePan=false;
-controls.minDistance=5;
-controls.maxDistance=13;
-controls.minPolarAngle=.12;
-controls.maxPolarAngle=Math.PI-.12;
-controls.target.set(0,1.35,0);
+controls.minDistance=4.5;
+controls.maxDistance=12;
+controls.target.set(0,.7,0);
 
-// نورپردازی
-scene.add(new THREE.AmbientLight(0xffffff,1.2));
+scene.add(new THREE.HemisphereLight(0xfff3df,0x4b3922,2));
 
-function light(color,intensity,x,y,z){
- const l=new THREE.PointLight(color,intensity,20);
+function point(color,intensity,x,y,z){
+ const l=new THREE.PointLight(color,intensity,25);
  l.position.set(x,y,z);
  scene.add(l);
 }
+point(0xffe7b5,120,3,4,4);
+point(0xffffff,100,-4,2,3);
+point(0xcda354,90,2,-2,-4);
+point(0xfff1cf,60,-2,3,-3);
 
-light(0xffe6ae,150,3,5,4);
-light(0xffffff,100,-4,3,2);
-light(0xd9ad59,100,1,1,-4);
-
-// جنس کریستال
 const crystal=new THREE.MeshPhysicalMaterial({
- color:0xf5f2e9,
+ color:0xfaf7f0,
  metalness:.08,
  roughness:.12,
- transmission:.3,
+ transmission:.16,
  thickness:1.2,
- ior:1.45,
+ ior:1.48,
  clearcoat:1,
- clearcoatRoughness:.08,
- transparent:true,
- opacity:.94,
+ clearcoatRoughness:.06,
  side:THREE.DoubleSide
 });
 
 const gold=new THREE.MeshPhysicalMaterial({
- color:0xd5ad61,
- metalness:.85,
+ color:0xd6af68,
+ metalness:.88,
  roughness:.2,
  clearcoat:1
 });
 
 const leafMat=new THREE.MeshPhysicalMaterial({
- color:0x9c854d,
+ color:0x99804b,
  metalness:.65,
  roughness:.25,
- clearcoat:1,
  side:THREE.DoubleSide
 });
 
-// گروه اصلی گل
 const flower=new THREE.Group();
 scene.add(flower);
 
-// ساخت گلبرگ منحنی و سه‌بعدی
-function makePetal(length,width,lift){
+// Curved petal geometry
+function petalGeometry(length,width){
+
  const vertices=[];
  const indices=[];
- const rows=24;
- const cols=12;
+ const rows=28,cols=16;
 
  for(let i=0;i<=rows;i++){
   const t=i/rows;
 
   for(let j=0;j<=cols;j++){
-   const u=(j/cols)*2-1;
+   const u=j/cols*2-1;
 
-   const w=width*Math.sin(Math.PI*t)*u;
-   const x=w;
-
-   const y=
-    lift*t+
-    .22*Math.sin(Math.PI*t)*(1-u*u);
-
-   const z=
-    length*t+
-    .08*Math.sin(Math.PI*t)*(1-u*u);
+   const x=width*Math.sin(Math.PI*t)*u;
+   const y=length*t;
+   const z=.22*Math.sin(Math.PI*t)*(1-u*u)
+           +.04*Math.sin(Math.PI*t)*u*u;
 
    vertices.push(x,y,z);
   }
@@ -218,180 +219,162 @@ function makePetal(length,width,lift){
   for(let j=0;j<cols;j++){
    const a=i*(cols+1)+j;
    const b=a+cols+1;
-
-   indices.push(a,b,a+1);
-   indices.push(b,b+1,a+1);
+   indices.push(a,b,a+1,b,b+1,a+1);
   }
  }
 
  const geo=new THREE.BufferGeometry();
- geo.setAttribute(
-  'position',
-  new THREE.Float32BufferAttribute(vertices,3)
- );
+ geo.setAttribute('position',
+  new THREE.Float32BufferAttribute(vertices,3));
  geo.setIndex(indices);
  geo.computeVertexNormals();
-
- return new THREE.Mesh(geo,crystal);
+ return geo;
 }
 
-// لایه‌های گلبرگ رز
-function addLayer(count,length,width,height,lift,offset){
- for(let i=0;i<count;i++){
-  const angle=(i/count)*Math.PI*2+offset;
-  const petal=makePetal(length,width,lift);
+// One rose, five petal layers
+const layers=[
+ {n:12,l:1.12,w:.36,r:.28,h:0},
+ {n:10,l:.94,w:.33,r:.23,h:.10},
+ {n:8,l:.75,w:.29,r:.17,h:.20},
+ {n:7,l:.56,w:.24,r:.11,h:.30},
+ {n:6,l:.39,w:.19,r:.06,h:.39}
+];
 
-  const group=new THREE.Group();
-  group.position.y=height;
-  group.rotation.y=angle;
+layers.forEach((layer,index)=>{
+ for(let i=0;i<layer.n;i++){
 
-  if(length>0.8){
-   group.rotation.x=.12;
-  }
+  const a=i/layer.n*Math.PI*2+index*.27;
+  const pivot=new THREE.Group();
 
-  group.add(petal);
-  flower.add(group);
+  pivot.position.set(
+   Math.cos(a)*layer.r,
+   1.48+layer.h,
+   Math.sin(a)*layer.r
+  );
+
+  pivot.rotation.y=a;
+  pivot.rotation.x=-.16-index*.025;
+
+  const petal=new THREE.Mesh(
+   petalGeometry(layer.l,layer.w),crystal
+  );
+
+  pivot.add(petal);
+  flower.add(pivot);
  }
-}
+});
 
-// گلبرگ‌های بیرونی تا داخلی
-addLayer(9,1.12,.34,2.25,.04,0);
-addLayer(8,.94,.32,2.32,.16,.3);
-addLayer(7,.73,.28,2.39,.3,.1);
-addLayer(6,.55,.24,2.43,.42,.4);
-addLayer(5,.37,.19,2.46,.52,.2);
-
-// مرکز طلایی رز
+// Golden flower center
 const center=new THREE.Mesh(
- new THREE.SphereGeometry(.22,32,32),
- new THREE.MeshPhysicalMaterial({
-  color:0xe6c47b,
-  metalness:.8,
-  roughness:.2,
-  clearcoat:1
- })
+ new THREE.SphereGeometry(.15,32,32),
+ gold
 );
-center.position.y=2.48;
+center.position.set(0,1.88,0);
 flower.add(center);
 
-// جزئیات کوچک مرکز
-for(let i=0;i<8;i++){
- const a=i*Math.PI/4;
+// Inner details
+for(let i=0;i<12;i++){
+ const a=i*Math.PI*2/12;
  const bead=new THREE.Mesh(
-  new THREE.SphereGeometry(.035,12,12),
-  gold
+  new THREE.SphereGeometry(.025,12,12),gold
  );
  bead.position.set(
-  Math.cos(a)*.18,
-  2.52,
-  Math.sin(a)*.18
+  Math.cos(a)*.12,1.91,Math.sin(a)*.12
  );
  flower.add(bead);
 }
 
-// ساقه طلایی
+// Stem
 const stem=new THREE.Mesh(
- new THREE.CylinderGeometry(.035,.055,2.65,20),
+ new THREE.CylinderGeometry(.025,.045,2.8,24),
  gold
 );
-stem.position.y=.9;
+stem.position.y=-.05;
 flower.add(stem);
 
-// برگ‌های کریستالی طلایی
+// Leaves
 function addLeaf(x,y,z,rotation){
  const leaf=new THREE.Mesh(
-  new THREE.SphereGeometry(1,32,20),
-  leafMat
+  new THREE.SphereGeometry(1,32,20),leafMat
  );
- leaf.scale.set(.55,.12,.25);
+ leaf.scale.set(.48,.10,.20);
  leaf.position.set(x,y,z);
  leaf.rotation.z=rotation;
  flower.add(leaf);
 }
 
-addLeaf(-.48,.9,0,-.55);
-addLeaf(.48,1.35,0,.55);
-addLeaf(-.25,.35,0,-.4);
+addLeaf(-.35,.25,0,-.6);
+addLeaf(.35,-.35,0,.55);
+addLeaf(-.24,-.95,0,-.4);
 
-// کاسبرگ‌های زیر گل
-for(let i=0;i<5;i++){
- const a=i*Math.PI*2/5;
- const s=new THREE.Mesh(
-  new THREE.ConeGeometry(.16,.65,4),
-  leafMat
+// Golden stem details
+for(let i=0;i<3;i++){
+ const ring=new THREE.Mesh(
+  new THREE.TorusGeometry(.045,.012,8,24),gold
  );
- s.position.set(
-  Math.cos(a)*.18,
-  2.12,
-  Math.sin(a)*.18
- );
- s.rotation.z=Math.PI/2;
- s.rotation.y=a;
- flower.add(s);
+ ring.position.y=.7-i*.7;
+ ring.rotation.x=Math.PI/2;
+ flower.add(ring);
 }
 
-// حلقه طلایی زیر گل
-const ring=new THREE.Mesh(
- new THREE.TorusGeometry(.24,.025,12,48),
- gold
+// Small decorative crystal base
+const base=new THREE.Mesh(
+ new THREE.CylinderGeometry(.42,.52,.18,48),
+ new THREE.MeshPhysicalMaterial({
+  color:0xf1dfb7,metalness:.55,roughness:.18,
+  clearcoat:1
+ })
 );
-ring.rotation.x=Math.PI/2;
-ring.position.y=2.2;
-flower.add(ring);
+base.position.y=-1.55;
+flower.add(base);
 
-// ذرات طلایی اطراف گل
+// Floating gold particles
 const particles=new THREE.Group();
 scene.add(particles);
 
-for(let i=0;i<85;i++){
+for(let i=0;i<100;i++){
  const p=new THREE.Mesh(
-  new THREE.SphereGeometry(
-   .012+Math.random()*.018,8,8
-  ),
+  new THREE.SphereGeometry(.012+Math.random()*.018,8,8),
   new THREE.MeshBasicMaterial({
-   color:Math.random()>.5?0xffe3a0:0xc9a45b
+   color:Math.random()>.5?0xffe8b0:0xc7a05c
   })
  );
-
  p.position.set(
   (Math.random()-.5)*5,
-  Math.random()*5,
+  (Math.random()-.5)*5,
   (Math.random()-.5)*3
  );
-
  particles.add(p);
 }
 
-// نمایش پیام
-window.showMessage=function(){
- document.getElementById('message').style.display='block';
-};
+status.style.display='none';
 
-// تنظیم اندازه صفحه
 window.addEventListener('resize',()=>{
  camera.aspect=container.clientWidth/container.clientHeight;
  camera.updateProjectionMatrix();
  renderer.setSize(container.clientWidth,container.clientHeight);
 });
 
-// انیمیشن
 const clock=new THREE.Clock();
 
 function animate(){
  requestAnimationFrame(animate);
-
  const t=clock.getElapsedTime();
-
- // حرکت بسیار آرام گل
  flower.position.y=Math.sin(t*.7)*.035;
-
- particles.rotation.y=t*.025;
-
+ particles.rotation.y=t*.02;
  controls.update();
  renderer.render(scene,camera);
 }
-
 animate();
+
+}catch(error){
+ console.error(error);
+ status.innerText='بارگذاری گل ناموفق بود. اینترنت را بررسی کن.';
+}
+
+window.showMessage=function(){
+ document.getElementById('message').style.display='block';
+};
 </script>
 </body>
 </html>
